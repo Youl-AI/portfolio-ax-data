@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김하율 — AX/데이터 포트폴리오</title>
+<meta name="description" content="OK금융그룹 2026 채용형 인턴 AX/데이터 지원 포트폴리오. 공고의 주요 직무마다 어디를 보면 되는지 안내합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{
+  --paper:#F5F7FA;
+  --white:#FFFFFF;
+  --ink:#0E1B3D;
+  --body:#2B3756;
+  --mute:#5D6883;
+  --line:#D8DEE9;
+  --mark:#FFE35A;
+  --cobalt:#2340E8;
+  --pet:#F0F0EB;
+  --bar:56px;
+  --out:cubic-bezier(.22,.8,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:"Wanted Sans Variable","Wanted Sans","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.72;font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+b,strong{font-weight:700;color:var(--ink)}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,p,figure{margin:0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font-size:.88em}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px}
+.skip:focus{top:8px}
+
+/* 상단 바 */
+.bar{position:sticky;top:0;z-index:10;background:rgba(245,247,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:28px;height:var(--bar)}
+.bar-name{font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.bar-nav{display:flex;gap:22px;margin-right:auto}
+.bar a{font-size:15px;text-decoration:none}
+.bar-nav a{color:var(--mute);padding:6px 0}
+.bar-nav a:hover{color:var(--ink)}
+.bar-out{display:flex;gap:18px;margin-left:auto}
+.bar-out a{color:var(--ink);font-weight:600;border-bottom:2px solid var(--mark);padding-bottom:1px}
+.bar-out a:hover{border-bottom-color:var(--cobalt)}
+
+/* 히어로 */
+.hero{padding:76px 0 0}
+.hero-for{font-size:16px;font-weight:600;color:var(--cobalt)}
+.hero h1{
+  margin-top:18px;color:var(--ink);font-weight:800;
+  font-size:clamp(34px,5.6vw,74px);line-height:1.13;letter-spacing:-.04em;text-wrap:balance;
+}
+.hero-lede{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:34em;color:var(--body)}
+
+/* 대응 장치 */
+.match{position:relative;display:grid;grid-template-columns:minmax(0,5fr) 104px minmax(0,6fr);margin-top:64px}
+.match-h{font-size:15px;font-weight:700;color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.match-req{grid-column:1}
+.match-proj{grid-column:3}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-linecap:round}
+.wires circle{fill:var(--cobalt)}
+.req{
+  display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:transparent;border:0;border-bottom:1px solid var(--line);padding:15px 16px 16px;
+  transition:background-color .18s var(--out),color .18s var(--out);
+}
+.req .rt{display:block;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.req .rd{display:block;font-size:15px;color:var(--mute);line-height:1.5;margin-top:2px}
+.req .pref{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.req:hover{background:var(--white)}
+.req[aria-pressed="true"]{background:var(--ink)}
+.req[aria-pressed="true"] .rt{color:#fff}
+.req[aria-pressed="true"] .rd,.req[aria-pressed="true"] .pref{color:#B9C3DD}
+.req-desc{display:none}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4px 20px;align-items:center;min-height:79px;padding:12px 16px;border-bottom:1px solid var(--line);transition:background-color .18s var(--out)}
+.proj a{text-decoration:none}
+.proj .pn{display:block;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.proj a:hover .pn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.proj .ps{display:block;font-size:14px;color:var(--mute);line-height:1.5}
+.proj .pr{font-size:14.5px;color:var(--mute);line-height:1.5}
+.proj .ev{font-size:15.5px;line-height:1.5;color:var(--ink);font-weight:600}
+.proj .ev span{background:var(--mark);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 5px;border-radius:2px}
+.proj .ev::before{content:attr(data-label) " ";font-weight:500;color:var(--mute)}
+.js .proj .ev::before{content:none}
+.js .proj .ev[hidden]{display:none}
+.js .proj.on .pr{display:none}
+.js .proj.on{background:var(--white)}
+.js .proj:not(.on) .pn{color:var(--mute);font-weight:600}
+.hero-own{margin-top:56px;padding-bottom:92px;font-size:clamp(20px,2.2vw,27px);line-height:1.55;font-weight:600;color:var(--ink);letter-spacing:-.02em;max-width:31em;text-wrap:pretty}
+
+/* 섹션 */
+.sec{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0 64px;padding:96px 0 104px;border-top:1px solid var(--line)}
+.sec,.sub{scroll-margin-top:calc(var(--bar) + 16px)}
+.rail{position:sticky;top:calc(var(--bar) + 32px);align-self:start;display:grid;gap:28px}
+.rail-item .rn{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.rail-item .rm{font-size:14.5px;color:var(--mute);line-height:1.5;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags li{font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:1px 10px;line-height:1.6}
+.rail-links{margin-top:10px;display:grid;gap:2px}
+.rail-links a{font-size:14.5px;color:var(--cobalt);font-weight:600;text-underline-offset:3px}
+.sec h2{color:var(--ink);font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.2;letter-spacing:-.035em;text-wrap:balance;max-width:17em}
+.lede{margin-top:20px;font-size:19px;line-height:1.7;max-width:36em}
+.sec h3{color:var(--ink);font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.h3sub{font-size:16px;color:var(--mute);margin-top:2px}
+.pts{margin-top:14px;display:grid;gap:10px}
+.pts li{position:relative;padding-left:18px;font-size:16.5px;line-height:1.68}
+.pts li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:2px;background:var(--ink)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:44px;border-top:2px solid var(--ink)}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fig{padding-top:14px}
+.fig .v{font-size:clamp(30px,3.2vw,42px);font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.15}
+.fig .v small{font-size:.45em;font-weight:700;letter-spacing:0;margin-left:3px}
+.fig .l{font-size:14.5px;color:var(--mute);line-height:1.5;margin-top:6px}
+.kv{margin:16px 0 0;border-top:2px solid var(--ink)}
+.kv div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 8px;border-bottom:1px solid var(--line)}
+.kv dt{font-size:14.5px;color:var(--mute)}
+.kv dd{margin:0;font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+.kv dd small{font-size:.55em;font-weight:700;letter-spacing:0;margin-left:3px}
+.kv.big{margin-top:0}
+.kv.big div{padding:14px 0 12px}
+.kv.big dd{font-size:clamp(30px,3.2vw,42px)}
+.kv.big dd small{font-size:.45em}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 36px;margin-top:56px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 44px;margin-top:56px}
+.state{display:inline-block;font-size:13.5px;font-weight:700;line-height:1.6;padding:1px 11px;border-radius:999px;border:1.5px solid var(--cobalt);color:var(--cobalt);margin-bottom:10px}
+.state.done{background:var(--cobalt);color:#fff}
+.note{font-size:16.5px;line-height:1.68;margin-top:14px}
+.note + .note{margin-top:10px}
+
+.here{margin-top:56px;padding:22px 26px 24px;background:var(--white);border-radius:10px}
+.here h3{display:inline-block;font-size:15px;font-weight:800;background:var(--mark);padding:1px 9px;border-radius:3px;line-height:1.6}
+.here ul{margin-top:12px;display:grid;gap:8px}
+.here li{font-size:15.5px;line-height:1.6;display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:2px 20px}
+.here a{color:var(--cobalt);font-weight:600;text-underline-offset:3px}
+.here .who{color:var(--mute);font-weight:600;margin-right:6px}
+.here .d{color:var(--body)}
+
+/* claude-pet */
+.pet-live{margin-top:44px;border-radius:10px;overflow:hidden;background:#24B2E1}
+.pet-live img{width:100%;image-rendering:pixelated}
+.cap{font-size:14.5px;line-height:1.6;color:var(--mute);margin-top:10px;max-width:44em}
+.states{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:20px;padding:18px 14px 16px;background:var(--pet);border-radius:10px}
+.states figure{text-align:center}
+.states img{width:min(96px,100%);margin-inline:auto;image-rendering:pixelated}
+.states figcaption{font-size:14px;font-weight:600;color:var(--ink);margin-top:4px;line-height:1.4}
+.arrow{color:var(--mute);font-weight:500;margin:0 4px}
+
+/* 이미지 */
+.shot{border-radius:10px;overflow:hidden;background:var(--white)}
+.shot.bd{border:1px solid var(--line)}
+.shot img{width:100%}
+.cols2 .shot{aspect-ratio:1000/610;display:grid;place-items:center}
+.cols2 .shot img{max-height:100%;object-fit:contain}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:44px;margin-top:22px;align-items:start}
+.split.rev{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:40px}
+.sub{margin-top:64px}
+.sub:first-of-type{margin-top:52px}
+.close{margin-top:26px;font-size:19px;line-height:1.65;font-weight:600;color:var(--ink);max-width:34em}
+
+/* 바닥 */
+.foot{border-top:2px solid var(--ink);padding:56px 0 80px}
+.foot-in{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0 64px}
+.foot .big{font-size:clamp(26px,3.6vw,44px);font-weight:800;color:var(--ink);letter-spacing:-.035em;text-decoration:none;border-bottom:4px solid var(--mark);line-height:1.3}
+.foot .big:hover{border-bottom-color:var(--cobalt)}
+.foot p{margin-top:16px;max-width:38em;font-size:16.5px}
+.foot .who{font-weight:800;color:var(--ink);font-size:20px}
+
+@media (max-width:1040px){
+  .bar-nav{display:none}
+  .sec,.foot-in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .rail{position:static;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px;padding-bottom:8px}
+  .sec{padding:72px 0 80px}
+}
+@media (max-width:900px){
+  .match{display:block;margin-top:44px}
+  .wires{display:none}
+  .match-req ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .req{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:48px;background:var(--white)}
+  .req .rt{font-size:16px}
+  .req .rd{display:none}
+  .req .pref{display:block;margin:0}
+  .js .req-desc{display:block;margin-top:14px;font-size:15.5px;color:var(--body);min-height:3.1em}
+  .match-proj{margin-top:28px}
+  .match-req li{display:grid}
+  .cols3,.cols2,.split,.split.rev{grid-template-columns:minmax(0,1fr)}
+  .split,.split.rev{gap:28px}
+  .cols3,.cols2{gap:36px;margin-top:44px}
+  .states{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}
+  .here li{grid-template-columns:minmax(0,1fr)}
+  .here li + li{margin-top:4px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding-top:44px}
+  .bar-in{gap:14px}
+  .proj{grid-template-columns:minmax(0,1fr);min-height:0;padding:12px 12px 14px}
+  .figs,.figs.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+  .figs.three .fig:last-child{grid-column:1/-1}
+  .here{padding:18px 18px 20px}
+  .hero-own{padding-bottom:64px;margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  .bar{position:static}
+  .rail{position:static}
+}
+.fig .v.sm{font-size:clamp(24px,2.5vw,32px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#cited">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top">김하율</a>
+    <nav class="bar-nav" aria-label="프로젝트">
+      <a href="#cited">cited, Nexus AI</a>
+      <a href="#research">연구 2편</a>
+      <a href="#nuggy">Nuggy</a>
+      <a href="#claude-pet">claude-pet</a>
+      <a href="#zepeto">제페토 월드</a>
+    </nav>
+    <div class="bar-out">
+      <a href="https://github.com/Youl-AI">GitHub</a>
+      <a href="mailto:hayoul1999@gmail.com">이메일</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap" id="top">
+  <p class="hero-for">OK금융그룹 2026 채용형 인턴, AX/데이터 지원</p>
+  <h1>AX/데이터 직무마다<br>어디를 보면 되는지 안내합니다.</h1>
+  <p class="hero-lede">LLM·비전 서비스를 기획부터 배포까지 AI와 함께 혼자 만들었고, 대학 연구실에서 악성코드 탐지와 소량 데이터 분류로 논문 2편을 썼습니다.</p>
+
+  <div class="match">
+    <div class="match-req">
+      <h2 class="match-h">공고의 주요 직무</h2>
+      <ul>
+        <li><button class="req" type="button" data-k="axdev" aria-pressed="true"><span class="rt">AX개발 (AI Agent)</span><span class="rd">LLM을 서비스에 붙이고 출력을 통제</span></button></li>
+        <li><button class="req" type="button" data-k="data" aria-pressed="false"><span class="rt">금융데이터 분석</span><span class="rd">숫자에 구간과 근거를 붙여 보고</span></button></li>
+        <li><button class="req" type="button" data-k="css" aria-pressed="false"><span class="rt">신용평가모형(CSS)</span><span class="rd">가장 가까운 경험: 소량 데이터 분류와 모델 검증</span></button></li>
+        <li><button class="req" type="button" data-k="sec" aria-pressed="false"><span class="rt">AI 기반 정보보안</span><span class="rd">모델로 보안 위협 탐지</span></button></li>
+        <li><button class="req" type="button" data-k="axplan" aria-pressed="false"><span class="rt">AX기획</span><span class="rd">AI와 사람의 역할을 나눠 일하는 방식 설계</span></button></li>
+        <li><button class="req" type="button" data-k="aitool" aria-pressed="false"><span class="rt">AI 역량평가<span class="pref">전형</span></span><span class="rd">ChatGPT·Claude Code로 과제 수행</span></button></li>
+      </ul>
+      <p class="req-desc" aria-live="polite"></p>
+    </div>
+
+    <svg class="wires" aria-hidden="true"></svg>
+
+    <div class="match-proj">
+      <h2 class="match-h">어디에 있는가</h2>
+      <ul>
+        <li class="proj">
+          <a href="#cited"><span class="pn">cited</span><span class="ps">TypeScript, Next.js</span></a>
+          <div>
+            <p class="pr">골드셋 248, recall 99.1%<br>cited.co.kr 운영 중</p>
+            <p class="ev" data-k="axdev" data-label="AX개발:"><span>ChatGPT·Gemini 답변 수집과 LLM 판정 파이프라인</span></p>
+            <p class="ev" data-k="data" data-label="데이터 분석:"><span>점추정 대신 Wilson 95% 신뢰구간으로 보고</span></p>
+            <p class="ev" data-k="css" data-label="모델 검증:"><span>골드셋 248건 회귀 게이트, 기준 미달이면 배포 차단</span></p>
+            <p class="ev" data-k="aitool" data-label="AI 도구:"><span>수집부터 운영까지 Claude Code로 제작</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#nexus"><span class="pn">Nexus AI</span><span class="ps">Python, LangChain</span></a>
+          <div>
+            <p class="pr">LoL · TFT 패치 노트 RAG</p>
+            <p class="ev" data-k="axdev" data-label="AX개발:"><span>근거 문서를 찾아 답하는 RAG로 오답 감소</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#research"><span class="pn">소량 데이터 분류 논문</span><span class="ps">KCC 2021, 제1저자</span></a>
+          <div>
+            <p class="pr">클래스 균형 샘플링<br>정확도 5~17% 향상</p>
+            <p class="ev" data-k="data" data-label="데이터 분석:"><span>분포의 평균·분산으로 대표 표본을 고르는 규칙 설계</span></p>
+            <p class="ev" data-k="css" data-label="분류 모델:"><span>데이터가 적은 상황의 분류 정확도 5~17% 향상</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#research"><span class="pn">악성코드 탐지 논문</span><span class="ps">KCC 2021, 공동저자</span></a>
+          <div>
+            <p class="pr">재현율 37.5%p 향상</p>
+            <p class="ev" data-k="sec" data-label="정보보안:"><span>제어 흐름 그래프로 Simda 백도어 탐지 재현율 37.5%p 향상</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#nuggy"><span class="pn">Nuggy</span><span class="ps">Python, PyTorch</span></a>
+          <div>
+            <p class="pr">IS-Net 파인튜닝<br>MAE 0.092 → 0.021</p>
+            <p class="ev" data-k="data" data-label="데이터 분석:"><span>학습 데이터 조합을 재설계해 오차 77% 감소</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#claude-pet"><span class="pn">claude-pet</span><span class="ps">C#, WPF</span></a>
+          <div>
+            <p class="pr">테스트 190개, 2,357줄<br>Claude Code 플러그인 배포</p>
+            <p class="ev" data-k="axplan" data-label="AX기획:"><span>스펙 → 계획 → 작업별 구현·리뷰</span></p>
+            <p class="ev" data-k="aitool" data-label="AI 도구:"><span>Claude Code의 훅·플러그인으로 제작</span></p>
+          </div>
+        </li>
+        <li class="proj">
+          <a href="#zepeto"><span class="pn">제페토 월드 3개</span><span class="ps">네이버Z 인턴십, 진행 중</span></a>
+          <div>
+            <p class="pr">완성 3, 출시 1<br>2026년 11월 24일 기준</p>
+            <p class="ev" data-k="axplan" data-label="AX기획:"><span>기획부터 통계 분석까지 AI와 1인 제작</span></p>
+            <p class="ev" data-k="aitool" data-label="AI 도구:"><span>처음 다룬 플랫폼에서 AI와 월드 3개 완성</span></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="hero-own">구현은 AI와 함께 했고, 무엇을 만들지 정하고 · 일을 쪼개고 · 결과를 검증하는 일을 제가 했습니다.</p>
+</header>
+
+<main>
+
+<!-- cited · Nexus AI -->
+<section class="sec wrap" id="cited">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">cited</p>
+      <p class="rm">cited.co.kr 운영 중</p>
+      <ul class="tags"><li>TypeScript</li><li>Next.js</li></ul>
+      <p class="rail-links"><a href="https://cited.co.kr">cited.co.kr</a><a href="https://github.com/Youl-AI/cited">github.com/Youl-AI/cited</a></p>
+    </div>
+    <div class="rail-item">
+      <p class="rn">Nexus AI</p>
+      <p class="rm">LoL · TFT 패치 노트 RAG</p>
+      <ul class="tags"><li>Python</li><li>LangChain</li></ul>
+      <p class="rail-links"><a href="https://github.com/Youl-AI/Nexus">github.com/Youl-AI/Nexus</a></p>
+    </div>
+  </div>
+  <div>
+    <h2>LLM의 출력을 데이터로 재고, 그 측정을 검증합니다</h2>
+
+    <article class="sub">
+      <h3>cited</h3>
+      <p class="h3sub">여러 LLM의 답변에 브랜드가 언급되는지 재는 서비스</p>
+      <div class="split">
+        <ul class="pts" style="margin-top:0">
+          <li>같은 질문에 답이 매번 다릅니다. 점추정 하나로는 아무것도 말할 수 없어 <b>표본을 여러 개 뽑아 Wilson 95% 신뢰구간으로</b> 보고합니다</li>
+          <li>언급 여부를 LLM이 판정한다면 <b>그 판정기는 누가 검증하는가</b>. 실제 답변 248건을 직접 라벨링해 회귀 게이트로 걸었고, 기준에 못 미치면 배포가 막힙니다</li>
+          <li>게이트가 잡아낸 것은 판정기가 아니라 <b>정답지의 오류</b>였습니다. 오판정 6건을 원문과 대조하니 5건이 라벨 쪽 실수였습니다</li>
+          <li>싼 문자열 매칭이 70~80%를 거르고 비싼 LLM 판정은 통과분만 봅니다. 판정 1,000건당 원가를 실측해 요금제를 역산했습니다</li>
+        </ul>
+        <figure>
+          <div class="shot bd"><img src="img/cited-rate.png" width="776" height="346" loading="lazy" alt="cited 화면. AI 답변에 인용된 비율 27%, 구간 17%~39%, 답변 60개 중 16개에서 언급"></div>
+          <figcaption class="cap"><b>점추정 옆에 구간을 붙입니다.</b> 분모를 밝히고 읽는 법을 화면이 직접 말합니다. 구간이 겹치면 변화 없음으로 판정합니다</figcaption>
+        </figure>
+      </div>
+      <div class="split rev">
+        <figure>
+          <div class="shot bd"><img src="img/cited-byquery.png" width="776" height="819" loading="lazy" alt="cited 화면. 질문 열 개의 언급률이 0%부터 100%까지 낮은 순으로 나열되어 있다"></div>
+          <figcaption class="cap"><b>질문별 언급률.</b> 못 나오는 질문이 위로 옵니다. 손볼 곳이 거기입니다</figcaption>
+        </figure>
+        <dl class="kv big">
+          <div><dt>실측 recall</dt><dd>99.1<small>%</small></dd></div>
+          <div><dt>precision</dt><dd>100<small>%</small></dd></div>
+          <div><dt>수작업 골드셋</dt><dd>248<small>건</small></dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sub" id="nexus">
+      <h3>Nexus AI</h3>
+      <p class="h3sub">패치 노트를 근거로 답하는 RAG 어시스턴트</p>
+      <ul class="pts" style="max-width:40em">
+        <li>범용 AI가 최신 패치를 모른 채 <b>그럴듯한 오답</b>을 내놓는 것이 문제였습니다. 수집 → 청킹 → 임베딩 → FAISS 검색 → 생성으로 이어지는 RAG 파이프라인을 LangChain으로 만들었습니다</li>
+        <li>과거 시즌이 섞여 모델이 시즌을 혼동했습니다. 답변 단계에서 거르는 대신 <b>수집 단계에 시즌 식별자 완전 일치 필터</b>를 걸었습니다</li>
+        <li>LoL과 TFT는 같은 용어를 다른 뜻으로 씁니다. 모드별로 호칭·금지 용어·도메인을 갈라 <b>답변이 서로 오염되지 않게</b> 했습니다</li>
+      </ul>
+      <p class="close">모델이 무엇을 근거로 답했는지 남기고 숫자로 검증하는 일은, 작은 오답도 치명적인 금융 데이터에서 꼭 필요하다고 생각합니다.</p>
+    </article>
+
+    <aside class="here">
+      <h3>여기 보세요</h3>
+      <ul>
+        <li><span><span class="who">cited</span><a href="https://github.com/Youl-AI/cited/blob/HEAD/tests/golden/regression.test.ts"><code>tests/golden/regression.test.ts</code></a></span><span class="d">골드셋 게이트</span></li>
+        <li><span><span class="who">cited</span><a href="https://github.com/Youl-AI/cited/blob/HEAD/src/lib/judge/claude.ts"><code>src/lib/judge/claude.ts</code></a></span><span class="d">판정 프롬프트. 실측이 주석에 있습니다</span></li>
+        <li><span><span class="who">Nexus</span><a href="https://github.com/Youl-AI/Nexus/blob/HEAD/nexus_app.py"><code>nexus_app.py</code></a></span><span class="d">모드별 프롬프트와 답변 체인</span></li>
+        <li><span><span class="who">Nexus</span><a href="https://github.com/Youl-AI/Nexus/blob/HEAD/patch_crawler.py"><code>patch_crawler.py</code></a></span><span class="d">패치 노트 수집</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- 연구 -->
+<section class="sec wrap" id="research">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">소프트컴퓨팅 연구실</p>
+      <p class="rm">연세대학교, Research Intern<br>2021.02 – 2022.03</p>
+      <ul class="tags"><li>PyTorch</li><li>Few-shot</li><li>GNN</li></ul>
+      <p class="rail-links"><a href="https://github.com/Youl-AI/Class-Balanced-FewShot-Fault-Diagnosis">Class-Balanced-FewShot</a><a href="https://github.com/Youl-AI/Triplet-Graph-Transformer-Malware">Triplet-Graph-Transformer</a></p>
+    </div>
+  </div>
+  <div>
+    <h2>데이터가 적은 문제, 탐지에서 놓치는 문제</h2>
+    <p class="lede">한국정보과학회 KCC 2021에 논문 2편을 실었습니다. <b>제1저자 1편, 공동저자 1편</b>이고, 같은 해 연구실의 KCC 2021 우수논문상 수상에도 기여했습니다.</p>
+
+    <div class="cols2">
+      <article>
+        <span class="state done">제1저자</span>
+        <h3>클래스 균형 샘플링 기반 소수-샷 학습</h3>
+        <p class="h3sub">제한된 데이터의 회전체 결함 진단</p>
+        <ul class="pts">
+          <li>기존 소수-샷 학습은 기준 표본을 무작위로 골라 <b>학습할 때마다 성능 편차가 컸습니다</b></li>
+          <li>범주의 평균과 분산으로 유사도 지표를 만들어, <b>분포 중심에 가까운 대표 표본부터</b> 고르는 규칙을 설계했습니다</li>
+          <li>Siamese Network 거리 학습과 결합해 무작위 방식보다 분류 정확도가 <b>5~17% 높아졌습니다</b></li>
+        </ul>
+      </article>
+      <article>
+        <span class="state done">공동저자</span>
+        <h3>트리플렛 손실 기반 그래프 트랜스포머</h3>
+        <p class="h3sub">악성코드의 제어 흐름 학습</p>
+        <ul class="pts">
+          <li>바이너리를 이미지로 바꾸는 기존 방식이 <b>API 호출 같은 기능적 특징을 놓친다</b>는 한계를 확인했습니다</li>
+          <li>데이터를 제어 흐름 그래프(CFG)로 다시 설계하고 Graph Transformer와 Triplet Loss를 적용했습니다</li>
+          <li>Simda 백도어 탐지 재현율이 <b>37.5%p 올랐습니다</b></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Nuggy -->
+<section class="sec wrap" id="nuggy">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">Nuggy</p>
+      <p class="rm">AI 배경 제거</p>
+      <ul class="tags"><li>Python</li><li>PyTorch</li><li>IS-Net</li></ul>
+      <p class="rail-links"><a href="https://nuggy-app.streamlit.app/">nuggy-app.streamlit.app</a><a href="https://github.com/Youl-AI/Nuggy">github.com/Youl-AI/Nuggy</a></p>
+    </div>
+  </div>
+  <div>
+    <h2>모델이 아니라 데이터를 고쳐 성능을 올렸습니다</h2>
+    <p class="lede">최신 배경 제거 모델이 동물 털이나 라켓 줄 같은 1~2px 구조를 뭉개는 문제를, <b>모델 구조는 그대로 두고 학습 데이터 조합만 다시 설계해</b> 풀었습니다.</p>
+
+    <div class="figs three">
+      <div class="fig"><p class="v sm">0.714 → 0.928</p><p class="l">IoU@0.5. 학습에 쓰지 않은 ThinObject-5K test 500장</p></div>
+      <div class="fig"><p class="v">77<small>%</small></p><p class="l">MAE 오차 감소. 0.092 → 0.021</p></div>
+      <div class="fig"><p class="v">2.1<small>%p</small></p><p class="l">일반 객체 성능 손실. DIS-VD 470장, 0.918 → 0.897</p></div>
+    </div>
+
+    <ul class="pts" style="margin-top:40px;max-width:42em">
+      <li>일반화 성능을 지키는 데이터, 털 경계를 보강하는 데이터, 얇은 구조를 보강하는 데이터를 <b>역할별로 나눠 조합</b>했습니다</li>
+      <li>투명 물체 데이터셋이 털 경계 학습을 방해한다는 것을 실험으로 확인하고 학습셋에서 뺐습니다</li>
+      <li>후처리가 알파 정확도는 높이고 이진 IoU는 낮춘다는 <b>트레이드오프를 측정으로 확인</b>하고, 서비스 목적을 기준으로 적용을 결정했습니다</li>
+    </ul>
+  </div>
+</section>
+
+<!-- claude-pet -->
+<section class="sec wrap" id="claude-pet">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">claude-pet</p>
+      <p class="rm">Claude Code 플러그인 배포</p>
+      <ul class="tags"><li>C#</li><li>WPF</li></ul>
+      <p class="rail-links"><a href="https://github.com/Youl-AI/claude-pet">github.com/Youl-AI/claude-pet</a></p>
+    </div>
+  </div>
+  <div>
+    <h2>AI 도구를 쓰는 데 그치지 않고 만들었습니다</h2>
+    <p class="lede">Claude Code 세션 상태에 반응하는 Windows 데스크톱 펫입니다. 훅으로 세션 이벤트를 받아 아홉 가지 상태를 그립니다. <b>작업을 1%도 방해하지 않는 것</b>을 제약으로 못 박고 나머지를 전부 거기서 도출했습니다.</p>
+
+    <figure class="pet-live"><img src="img/pet-hero.gif" width="370" height="148" alt="바탕화면 위를 걸어 다니는 주황색 픽셀 펫. 머리 옆에 Lv 101 표시가 붙어 있다"></figure>
+
+    <div class="states" role="group" aria-label="펫의 아홉 가지 상태">
+      <figure><img src="img/pet-idle.gif" width="128" height="128" alt="" loading="lazy"><figcaption>대기</figcaption></figure>
+      <figure><img src="img/pet-yourturn.gif" width="128" height="128" alt="" loading="lazy"><figcaption>차례</figcaption></figure>
+      <figure><img src="img/pet-reading.gif" width="128" height="128" alt="" loading="lazy"><figcaption>읽는 중</figcaption></figure>
+      <figure><img src="img/pet-writing.gif" width="128" height="128" alt="" loading="lazy"><figcaption>쓰는 중</figcaption></figure>
+      <figure><img src="img/pet-running.gif" width="128" height="128" alt="" loading="lazy"><figcaption>실행 중</figcaption></figure>
+      <figure><img src="img/pet-error.gif" width="128" height="128" alt="" loading="lazy"><figcaption>오류</figcaption></figure>
+      <figure><img src="img/pet-blocked.gif" width="128" height="128" alt="" loading="lazy"><figcaption>승인 대기</figcaption></figure>
+      <figure><img src="img/pet-sleeping.gif" width="128" height="128" alt="" loading="lazy"><figcaption>한도 도달</figcaption></figure>
+      <figure><img src="img/pet-abandoned.gif" width="128" height="128" alt="" loading="lazy"><figcaption>방치</figcaption></figure>
+    </div>
+
+    <div class="cols3">
+      <article>
+        <h3>제약에서 도출한 것</h3>
+        <ul class="pts">
+          <li>훅은 전부 비동기, 무조건 정상 종료. 훅이 실패해도 세션이 멈추지 않습니다</li>
+          <li>로그는 공유 읽기·삭제를 허용해 열어, 읽는 동안에도 원 프로그램이 그대로 씁니다</li>
+          <li>창은 클릭이 통과하고 포커스를 뺏지 않으며 Alt+Tab에 뜨지 않습니다</li>
+        </ul>
+      </article>
+      <article>
+        <h3>재현하고 재서 정한 값</h3>
+        <dl class="kv">
+          <div><dt>최적화 전</dt><dd>84~110<small>MB</small></dd></div>
+          <div><dt>이후</dt><dd>61~66<small>MB</small></dd></div>
+          <div><dt>유휴 CPU</dt><dd>0.0<small>%</small></dd></div>
+        </dl>
+        <p class="note">8MB 긴 줄을 주입해 메모리 스파이크를 재현하고, 실제 최대 줄 길이(644개 파일에서 2.39MB)를 재서 <b>줄 길이 상한을 데이터로 정했습니다.</b></p>
+      </article>
+      <article>
+        <h3>만드는 방식</h3>
+        <p class="note">매번 같은 순서로 만듭니다. <b>스펙 → 계획 → 작업별 구현·리뷰</b>. 설계 3건, 계획 4건이 저장소에 있습니다. 테스트 2,357줄은 코드보다 깁니다.</p>
+        <p class="note">AI에게 맡길 일과 사람이 판단할 일을 나누는 이 순서가, 업무에 AI를 들이는 AX에서도 그대로 쓰인다고 생각합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 제페토 월드 -->
+<section class="sec wrap" id="zepeto">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">제페토 월드 3개</p>
+      <p class="rm">네이버Z 인턴십, 진행 중</p>
+      <ul class="tags"><li>Unity</li><li>ZepetoScript</li></ul>
+    </div>
+  </div>
+  <div>
+    <h2>지금은 AI와 함께, 혼자서 월드를 만들고 있습니다</h2>
+    <p class="lede">네이버Z 인턴십에서 AI를 활용해 제페토 월드를 제작하고 있습니다. <b>기획 · 개발 · 디자인 · QA · 통계 분석까지, 출시에 필요한 전 과정을 AI와 함께 혼자 진행합니다.</b></p>
+
+    <div class="figs three">
+      <div class="fig"><p class="v">3<small>개</small></p><p class="l">완성한 월드. 2026년 11월 24일 기준</p></div>
+      <div class="fig"><p class="v">1<small>개</small></p><p class="l">출시. 2026년 11월 24일 기준</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 그 외 -->
+<section class="sec wrap" id="more">
+  <div class="rail">
+    <div class="rail-item">
+      <p class="rn">그 외</p>
+      <p class="rm">전체 목록은 GitHub에</p>
+    </div>
+  </div>
+  <div>
+    <h2>그 밖에 만든 것</h2>
+    <aside class="here" style="margin-top:28px">
+      <ul>
+        <li><span><span class="who">Ephemeris</span><a href="https://github.com/Youl-AI/Ephemeris">C++17 · Vulkan 태양계 시뮬레이터</a></span><span class="d">상용 엔진 없이 Vulkan으로 구현. 텍스처 압축으로 VRAM 4분의 1</span></li>
+        <li><span><span class="who">별샘</span><a href="https://byeolsaem.com">byeolsaem.com</a></span><span class="d">생성형 AI 리포트 웹 서비스 운영. 서버 계산을 브라우저로 내려 서버 왕복 14.7초 → 0</span></li>
+        <li><span><span class="who">장학금 추천</span><a href="https://github.com/Youl-AI/Scholarship-Recommendation">UNI-DTHON 금상</a></span><span class="d">비정형 공고 데이터 정규화와 규칙 기반 매칭</span></li>
+        <li><span><span class="who">Surfancer</span><a href="https://github.com/Youl-AI/Surfancer">연세대 × KRAFTON 공모전 대상</a></span><span class="d">메인 기획. 오염도 전이 규칙과 밸런스 수치 설계</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="who">김하율</p>
+    <div>
+      <a class="big" href="https://github.com/Youl-AI">github.com/Youl-AI</a>
+      <p><a href="mailto:hayoul1999@gmail.com">hayoul1999@gmail.com</a></p>
+      <p>연세대학교 컴퓨터과학과 졸업 · 한국정보과학회 KCC 2021 논문 2편 (제1저자 1편, 공동저자 1편)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.match');
+  if (!root) return;
+  document.documentElement.classList.add('js');
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('.wires');
+  var reqs = [].slice.call(root.querySelectorAll('.req'));
+  var projs = [].slice.call(root.querySelectorAll('.proj'));
+  var desc = root.querySelector('.req-desc');
+  var wide = window.matchMedia('(min-width: 901px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function select(key, animate) {
+    reqs.forEach(function (b) {
+      var on = b.dataset.k === key;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && desc) desc.textContent = b.querySelector('.rd').textContent;
+    });
+    projs.forEach(function (li) {
+      var hit = false;
+      [].forEach.call(li.querySelectorAll('.ev'), function (e) {
+        var on = e.dataset.k === key;
+        e.hidden = !on;
+        if (on) hit = true;
+      });
+      li.classList.toggle('on', hit);
+    });
+    draw(animate);
+  }
+
+  function draw(animate) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (!wide.matches) return;
+    var from = root.querySelector('.req[aria-pressed="true"]');
+    if (!from) return;
+    var r = root.getBoundingClientRect();
+    var a = from.getBoundingClientRect();
+    var x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top;
+    svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+    var start = document.createElementNS(NS, 'circle');
+    start.setAttribute('cx', x1); start.setAttribute('cy', y1); start.setAttribute('r', 5);
+    svg.appendChild(start);
+    projs.filter(function (li) { return li.classList.contains('on'); }).forEach(function (li, i) {
+      var b = li.getBoundingClientRect();
+      var x2 = b.left - r.left, y2 = b.top + b.height / 2 - r.top;
+      var mx = (x1 + x2) / 2;
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + (x2 - 6) + ' ' + y2);
+      p.setAttribute('pathLength', '1');
+      var end = document.createElementNS(NS, 'circle');
+      end.setAttribute('cx', x2 - 6); end.setAttribute('cy', y2); end.setAttribute('r', 4);
+      svg.appendChild(p); svg.appendChild(end);
+      if (animate && !calm.matches && p.animate) {
+        p.style.strokeDasharray = '1';
+        var d = i * 35;
+        p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+          { duration: 240, delay: d, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' });
+        end.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 120, delay: d + 180, easing: 'ease-out', fill: 'backwards' });
+      }
+    });
+  }
+
+  reqs.forEach(function (b) {
+    b.addEventListener('click', function () { select(b.dataset.k, true); });
+  });
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { draw(false); }, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(false); });
+  window.addEventListener('load', function () { draw(false); });
+  select('axdev', true);
+})();
+</script>
+</body>
+</html>
