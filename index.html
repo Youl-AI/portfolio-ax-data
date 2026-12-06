@@ -230,9 +230,9 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
   <div class="wrap bar-in">
     <a class="bar-name" href="#top">김하율</a>
     <nav class="bar-nav" aria-label="프로젝트">
-      <a href="#cited">cited, Nexus AI</a>
+      <a href="#cited">cited, 별샘</a>
       <a href="#research">연구 2편</a>
-      <a href="#nuggy">Nuggy</a>
+      <a href="#ephemeris">Ephemeris</a>
       <a href="#claude-pet">claude-pet</a>
       <a href="#zepeto">제페토 월드</a>
     </nav>
@@ -246,7 +246,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
 <header class="hero wrap" id="top">
   <p class="hero-for">OK금융그룹 2026 채용형 인턴, AX/데이터 지원</p>
   <h1>AX/데이터 직무마다<br>어디를 보면 되는지 안내합니다.</h1>
-  <p class="hero-lede">LLM·비전 서비스를 기획부터 배포까지 AI와 함께 혼자 만들었고, 대학 연구실에서 악성코드 탐지와 소량 데이터 분류로 논문 2편을 썼습니다.</p>
+  <p class="hero-lede">LLM 서비스와 Vulkan 시뮬레이터를 기획부터 배포까지 AI와 함께 혼자 만들었고, 대학 연구실에서 악성코드 탐지와 소량 데이터 분류로 논문 2편을 썼습니다.</p>
 
   <div class="match">
     <div class="match-req">
@@ -278,10 +278,11 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
           </div>
         </li>
         <li class="proj">
-          <a href="#nexus"><span class="pn">Nexus AI</span><span class="ps">Python, LangChain</span></a>
+          <a href="#byeolsaem"><span class="pn">별샘</span><span class="ps">TypeScript, Next.js</span></a>
           <div>
-            <p class="pr">LoL · TFT 패치 노트 RAG</p>
-            <p class="ev" data-k="axdev" data-label="AX개발:"><span>근거 문서를 찾아 답하는 RAG로 오답 감소</span></p>
+            <p class="pr">LLM 호출 0회로 리뉴얼<br>byeolsaem.com 운영 중</p>
+            <p class="ev" data-k="axdev" data-label="AX개발:"><span>LLM 출력 형식을 구분자로 통제, 일관성 문제로 LLM을 뺀 결정</span></p>
+            <p class="ev" data-k="axplan" data-label="AX기획:"><span>AI를 어디에 쓰지 않을지까지 비용과 신뢰로 판단</span></p>
           </div>
         </li>
         <li class="proj">
@@ -300,10 +301,10 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
           </div>
         </li>
         <li class="proj">
-          <a href="#nuggy"><span class="pn">Nuggy</span><span class="ps">Python, PyTorch</span></a>
+          <a href="#ephemeris"><span class="pn">Ephemeris</span><span class="ps">C++17, Vulkan</span></a>
           <div>
-            <p class="pr">IS-Net 파인튜닝<br>MAE 0.092 → 0.021</p>
-            <p class="ev" data-k="data" data-label="데이터 분석:"><span>학습 데이터 조합을 재설계해 오차 77% 감소</span></p>
+            <p class="pr">VRAM 4분의 1<br>보간 3종 실측 비교</p>
+            <p class="ev" data-k="data" data-label="데이터 분석:"><span>밝은 별 2,000개로 보간 방식 3종의 보존율을 재서 선택</span></p>
           </div>
         </li>
         <li class="proj">
@@ -331,7 +332,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
 
 <main>
 
-<!-- cited · Nexus AI -->
+<!-- cited · 별샘 -->
 <section class="sec wrap" id="cited">
   <div class="rail">
     <div class="rail-item">
@@ -341,14 +342,14 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
       <p class="rail-links"><a href="https://cited.co.kr">cited.co.kr</a><a href="https://github.com/Youl-AI/cited">github.com/Youl-AI/cited</a></p>
     </div>
     <div class="rail-item">
-      <p class="rn">Nexus AI</p>
-      <p class="rm">LoL · TFT 패치 노트 RAG</p>
-      <ul class="tags"><li>Python</li><li>LangChain</li></ul>
-      <p class="rail-links"><a href="https://github.com/Youl-AI/Nexus">github.com/Youl-AI/Nexus</a></p>
+      <p class="rn">별샘</p>
+      <p class="rm">byeolsaem.com 운영 중</p>
+      <ul class="tags"><li>TypeScript</li><li>Next.js</li></ul>
+      <p class="rail-links"><a href="https://byeolsaem.com">byeolsaem.com</a><a href="https://github.com/Youl-AI/byeolsaem">github.com/Youl-AI/byeolsaem</a></p>
     </div>
   </div>
   <div>
-    <h2>LLM의 출력을 데이터로 재고, 그 측정을 검증합니다</h2>
+    <h2>LLM의 출력을 그대로 믿지 않고, 재고 검증합니다</h2>
 
     <article class="sub">
       <h3>cited</h3>
@@ -378,15 +379,26 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
       </div>
     </article>
 
-    <article class="sub" id="nexus">
-      <h3>Nexus AI</h3>
-      <p class="h3sub">패치 노트를 근거로 답하는 RAG 어시스턴트</p>
-      <ul class="pts" style="max-width:40em">
-        <li>범용 AI가 최신 패치를 모른 채 <b>그럴듯한 오답</b>을 내놓는 것이 문제였습니다. 수집 → 청킹 → 임베딩 → FAISS 검색 → 생성으로 이어지는 RAG 파이프라인을 LangChain으로 만들었습니다</li>
-        <li>과거 시즌이 섞여 모델이 시즌을 혼동했습니다. 답변 단계에서 거르는 대신 <b>수집 단계에 시즌 식별자 완전 일치 필터</b>를 걸었습니다</li>
-        <li>LoL과 TFT는 같은 용어를 다른 뜻으로 씁니다. 모드별로 호칭·금지 용어·도메인을 갈라 <b>답변이 서로 오염되지 않게</b> 했습니다</li>
-      </ul>
-      <p class="close">모델이 무엇을 근거로 답했는지 남기고 숫자로 검증하는 일은, 작은 오답도 치명적인 금융 데이터에서 꼭 필요하다고 생각합니다.</p>
+    <article class="sub" id="byeolsaem">
+      <h3>별샘</h3>
+      <p class="h3sub">생년월일과 태어난 곳으로 천궁도를 계산하고 해석을 보여 주는 서비스</p>
+      <div class="split">
+        <ul class="pts" style="margin-top:0">
+          <li>첫 버전은 서버에서 천궁도를 계산하고 <b>해석 문장을 요청마다 Gemini에게</b> 맡겼습니다. 응답 형식이 가끔 달라 파싱이 런타임 에러를 냈고, 시스템 프롬프트에 엄격한 구분자를 강제해 막았습니다</li>
+          <li>남은 문제는 일관성이었습니다. 같은 배치에도 들어올 때마다 다른 해석이 나왔고, 무료 서비스에 LLM 호출을 붙이면 <b>재방문이 늘수록 적자</b>가 커지는 구조였습니다</li>
+          <li>그래서 해석 생성에서 LLM을 뺐습니다. 계산은 브라우저로 옮기고 해석은 <b>문장 조각 DB를 규칙대로 조립</b>합니다. 같은 배치면 언제 열어도 같은 문장이 나옵니다</li>
+        </ul>
+        <figure>
+          <div class="shot bd"><img src="img/byeolsaem-reading.webp" width="990" height="530" loading="lazy" alt="별샘 해석 화면. 화성 궁수자리 15도, 천왕성 물병자리 13도처럼 별마다 배치를 먼저 적고 그 뜻을 잇는 문장이 나열되어 있다"></div>
+          <figcaption class="cap"><b>LLM 호출 없이 조립한 해석.</b> 한 별자리에 오래 머무는 별에는 개인보다 세대를 말한다는 단서를 붙입니다</figcaption>
+        </figure>
+      </div>
+      <dl class="kv big">
+        <div><dt>서버 왕복</dt><dd>14.7<small>초 → 0</small></dd></div>
+        <div><dt>요청당 LLM 호출</dt><dd>1<small>회 → 0회</small></dd></div>
+        <div><dt>GA4 연결 2일, 활성 사용자</dt><dd>112<small>명</small></dd></div>
+      </dl>
+      <p class="close">모델이 무엇을 근거로 답했는지 남기고 숫자로 검증하는 일은, 작은 오답도 치명적인 금융 데이터에서 꼭 필요하다고 생각합니다. 같은 질문에 같은 답이 나와야 하는 곳이라면 AI를 어디에 쓰지 않을지 정하는 것도 그 일의 일부입니다.</p>
     </article>
 
     <aside class="here">
@@ -394,8 +406,8 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
       <ul>
         <li><span><span class="who">cited</span><a href="https://github.com/Youl-AI/cited/blob/HEAD/tests/golden/regression.test.ts"><code>tests/golden/regression.test.ts</code></a></span><span class="d">골드셋 게이트</span></li>
         <li><span><span class="who">cited</span><a href="https://github.com/Youl-AI/cited/blob/HEAD/src/lib/judge/claude.ts"><code>src/lib/judge/claude.ts</code></a></span><span class="d">판정 프롬프트. 실측이 주석에 있습니다</span></li>
-        <li><span><span class="who">Nexus</span><a href="https://github.com/Youl-AI/Nexus/blob/HEAD/nexus_app.py"><code>nexus_app.py</code></a></span><span class="d">모드별 프롬프트와 답변 체인</span></li>
-        <li><span><span class="who">Nexus</span><a href="https://github.com/Youl-AI/Nexus/blob/HEAD/patch_crawler.py"><code>patch_crawler.py</code></a></span><span class="d">패치 노트 수집</span></li>
+        <li><span><span class="who">별샘</span><a href="https://github.com/Youl-AI/byeolsaem/blob/HEAD/byeolsaem-web/src/lib/reading.ts"><code>src/lib/reading.ts</code></a></span><span class="d">무작위도 AI도 없이 해석을 조립하는 규칙</span></li>
+        <li><span><span class="who">별샘</span><a href="https://github.com/Youl-AI/byeolsaem/blob/HEAD/README.md"><code>README.md</code></a></span><span class="d">구 버전과 리뉴얼 비교표</span></li>
       </ul>
     </aside>
   </div>
@@ -440,31 +452,38 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
   </div>
 </section>
 
-<!-- Nuggy -->
-<section class="sec wrap" id="nuggy">
+<!-- Ephemeris -->
+<section class="sec wrap" id="ephemeris">
   <div class="rail">
     <div class="rail-item">
-      <p class="rn">Nuggy</p>
-      <p class="rm">AI 배경 제거</p>
-      <ul class="tags"><li>Python</li><li>PyTorch</li><li>IS-Net</li></ul>
-      <p class="rail-links"><a href="https://nuggy-app.streamlit.app/">nuggy-app.streamlit.app</a><a href="https://github.com/Youl-AI/Nuggy">github.com/Youl-AI/Nuggy</a></p>
+      <p class="rn">Ephemeris</p>
+      <p class="rm">Vulkan 태양계 시뮬레이터</p>
+      <ul class="tags"><li>C++17</li><li>Vulkan</li></ul>
+      <p class="rail-links"><a href="https://pianocchio.itch.io/solarsystem">itch.io 배포</a><a href="https://github.com/Youl-AI/Ephemeris">github.com/Youl-AI/Ephemeris</a></p>
     </div>
   </div>
   <div>
-    <h2>모델이 아니라 데이터를 고쳐 성능을 올렸습니다</h2>
-    <p class="lede">최신 배경 제거 모델이 동물 털이나 라켓 줄 같은 1~2px 구조를 뭉개는 문제를, <b>모델 구조는 그대로 두고 학습 데이터 조합만 다시 설계해</b> 풀었습니다.</p>
+    <h2>눈으로 고르지 않고, 재서 골랐습니다</h2>
+    <p class="lede">상용 엔진 없이 Vulkan으로 만든 실시간 태양계 시뮬레이터입니다. <b>NASA·ESA 실측 데이터를 근거로 삼는다</b>는 원칙을 먼저 정했고, 화질과 성능의 선택은 전부 측정값으로 내렸습니다.</p>
+
+    <figure class="shot bd" style="margin-top:28px"><img src="img/eph-1.webp" width="1920" height="520" loading="lazy" alt="Ephemeris 화면. 고리를 두른 토성과 위성 타이탄 뒤로 은하수가 펼쳐져 있다"></figure>
 
     <div class="figs three">
-      <div class="fig"><p class="v sm">0.714 → 0.928</p><p class="l">IoU@0.5. 학습에 쓰지 않은 ThinObject-5K test 500장</p></div>
-      <div class="fig"><p class="v">77<small>%</small></p><p class="l">MAE 오차 감소. 0.092 → 0.021</p></div>
-      <div class="fig"><p class="v">2.1<small>%p</small></p><p class="l">일반 객체 성능 손실. DIS-VD 470장, 0.918 → 0.897</p></div>
+      <div class="fig"><p class="v sm">53.3 · 70.8 · 74.6%</p><p class="l">밝은 별 2,000개의 봉우리 보존율. 쌍선형, 바이큐빅, 란초시4 순. 란초시4 채택</p></div>
+      <div class="fig"><p class="v">1/4</p><p class="l">VRAM. 텍스처 1.6GiB를 BC7·BC5·BC6H로 자료마다 다르게 압축</p></div>
+      <div class="fig"><p class="v sm">805 → 128</p><p class="l">MiB. HDR 하늘 큐브맵 한 층, 밉맵 포함</p></div>
     </div>
 
-    <ul class="pts" style="margin-top:40px;max-width:42em">
-      <li>일반화 성능을 지키는 데이터, 털 경계를 보강하는 데이터, 얇은 구조를 보강하는 데이터를 <b>역할별로 나눠 조합</b>했습니다</li>
-      <li>투명 물체 데이터셋이 털 경계 학습을 방해한다는 것을 실험으로 확인하고 학습셋에서 뺐습니다</li>
-      <li>후처리가 알파 정확도는 높이고 이진 IoU는 낮춘다는 <b>트레이드오프를 측정으로 확인</b>하고, 서비스 목적을 기준으로 적용을 결정했습니다</li>
-    </ul>
+    <div class="split" style="margin-top:40px">
+      <ul class="pts" style="margin-top:0">
+        <li>텍스처가 밝아지는 증상은 디코딩 결과끼리 비교하면 변환이 상쇄돼 보이지 않았습니다. 그래서 <b>압축 블록 바이트를 직접 대조</b>해 sRGB 이중 인코딩을 원인으로 확정했습니다</li>
+        <li>패스별 GPU 시간, LOD 분포, 렌더 타겟 크기를 보는 <b>프로파일링 모드</b>를 별도 빌드 플래그로 넣었습니다. 가장 비싼 패스가 보는 거리에 따라 바뀐다는 것을 이 값으로 확인했습니다</li>
+      </ul>
+      <figure>
+        <div class="shot bd"><img src="img/eph-profile.webp" width="984" height="780" loading="lazy" alt="Ephemeris 프로파일링 화면. GPU 1.57ms, 패스별 시간과 비율, 소행성 LOD 분포, 렌더 타겟 316MiB가 표시되어 있다"></div>
+        <figcaption class="cap"><b>프로파일링 모드.</b> 태양계 전체를 볼 때 가장 비싼 패스는 태양(33.4%)입니다</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -555,8 +574,6 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
     <h2>그 밖에 만든 것</h2>
     <aside class="here" style="margin-top:28px">
       <ul>
-        <li><span><span class="who">Ephemeris</span><a href="https://github.com/Youl-AI/Ephemeris">C++17 · Vulkan 태양계 시뮬레이터</a></span><span class="d">상용 엔진 없이 Vulkan으로 구현. 텍스처 압축으로 VRAM 4분의 1</span></li>
-        <li><span><span class="who">별샘</span><a href="https://byeolsaem.com">byeolsaem.com</a></span><span class="d">생성형 AI 리포트 웹 서비스 운영. 서버 계산을 브라우저로 내려 서버 왕복 14.7초 → 0</span></li>
         <li><span><span class="who">장학금 추천</span><a href="https://github.com/Youl-AI/Scholarship-Recommendation">UNI-DTHON 금상</a></span><span class="d">비정형 공고 데이터 정규화와 규칙 기반 매칭</span></li>
         <li><span><span class="who">Surfancer</span><a href="https://github.com/Youl-AI/Surfancer">연세대 × KRAFTON 공모전 대상</a></span><span class="d">메인 기획. 오염도 전이 규칙과 밸런스 수치 설계</span></li>
       </ul>
