@@ -49,6 +49,7 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
 .bar-nav a{color:var(--mute);padding:6px 0}
 .bar-nav a{transition:color .15s ease}
 @media (hover:hover) and (pointer:fine){.bar-nav a:hover{color:var(--ink)}}
+.bar-nav a[aria-current]{color:var(--ink)}
 .bar-out{display:flex;gap:18px;margin-left:auto}
 .bar-out a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 @media (hover:hover) and (pointer:fine){.bar-out a:hover{text-decoration-color:var(--cobalt);color:var(--cobalt)}}
@@ -631,24 +632,43 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (on && desc) desc.textContent = b.querySelector('.rd').textContent;
     });
+    var order = 0;
     projs.forEach(function (li) {
       var hit = false;
       [].forEach.call(li.querySelectorAll('.ev'), function (e) {
         var on = e.dataset.k === key;
+        var appearing = on && e.hidden;
         e.hidden = !on;
         if (on) hit = true;
+        // 새로 보이는 근거 문구만 연결선과 같은 순서·간격으로 나타난다
+        if (appearing && animate && e.animate) {
+          if (calm.matches) {
+            e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease' });
+          } else {
+            e.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 180, delay: order * 35, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+          }
+        }
       });
+      if (hit) order++;
       li.classList.toggle('on', hit);
     });
     draw(animate);
   }
 
+  var drawn = '';
   function draw(animate) {
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    if (!wide.matches) return;
-    var from = root.querySelector('.req[aria-pressed="true"]');
-    if (!from) return;
+    var from = wide.matches && root.querySelector('.req[aria-pressed="true"]');
     var r = root.getBoundingClientRect();
+    // 위치가 그대로면 다시 그리지 않는다: 첫 진입 연출이 load·폰트 로드 때 지워지지 않게
+    var sig = from ? [from.dataset.k, r.width, r.height].concat(projs.map(function (li) {
+      var b = li.getBoundingClientRect();
+      return li.classList.contains('on') ? Math.round(b.left - r.left) + ',' + Math.round(b.top - r.top) : '';
+    }), Math.round(from.getBoundingClientRect().top - r.top)).join('|') : '';
+    if (!animate && sig === drawn) return;
+    drawn = sig;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (!from) return;
     var a = from.getBoundingClientRect();
     var x1 = a.right - r.left, y1 = a.top + a.height / 2 - r.top;
     svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
@@ -684,6 +704,27 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace;font
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(false); });
   window.addEventListener('load', function () { draw(false); });
   select('axdev', true);
+})();
+
+(function () {
+  // 상단 메뉴: 지금 보고 있는 섹션을 진하게 표시
+  var links = [].slice.call(document.querySelectorAll('.bar-nav a[href^="#"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+    .concat([document.getElementById('top'), document.getElementById('more')])
+    .filter(Boolean);
+  function mark(id) {
+    links.forEach(function (a) {
+      if (byId[id] === a) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
 })();
 </script>
 </body>
